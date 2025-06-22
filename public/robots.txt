@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dilshod-swe.vercel.app/sitemap.xml
