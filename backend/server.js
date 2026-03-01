@@ -7,7 +7,7 @@ dotenv.config();
 
 const { Pool } = pkg;
 const app = express();
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 3000;
 
 
 app.use(cors("https://dilshod-swe.vercel.app/"))
