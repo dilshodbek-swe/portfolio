@@ -10,7 +10,10 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 
-app.use(cors("https://dilshod-swe.vercel.app/"))
+// Comma-separated list of allowed origins, e.g. "https://dilshod-swe.vercel.app,http://localhost:5173".
+// Unset = allow all (same as the previous behaviour, since cors() ignored the string argument).
+const allowedOrigins = process.env.CORS_ORIGIN?.split(',').map((o) => o.trim());
+app.use(cors({ origin: allowedOrigins ?? '*' }));
 app.use(express.json());
 
 const pool = new Pool({
