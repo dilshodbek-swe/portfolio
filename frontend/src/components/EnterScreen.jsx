@@ -3,7 +3,7 @@ import { SpiralAnimation } from "./ui/spiralanimation";
 
 const EnterScreen = ({ onEnter }) => {
   const handleEnter = () => {
-    const audio = new Audio("./intro_sound.mp3");
+    const audio = new Audio("/intro_sound.mp3");
     audio.volume = 1;
     audio
       .play()
