@@ -1,7 +1,7 @@
 import React from 'react'
 import { Typewriter } from 'react-simple-typewriter'
 import { FaGithub, FaInstagram, FaLinkedin, FaTelegram } from 'react-icons/fa'
-import { SiLeetcode, SiCodeforces } from 'react-icons/si'
+import { SiLeetcode } from 'react-icons/si'
 import { cn } from '../lib/utils'
 import { DrawLineText } from './ui/draw_line_text'
 
