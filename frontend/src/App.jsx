@@ -1,10 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import {
-	BrowserRouter as Router,
-	Routes,
-	Route,
-	useLocation,
-} from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -17,12 +12,6 @@ import Skills from './components/Skills'
 import Logbook from './components/LogBook'
 import NotFound from './components/NotFound'
 import { SpeedInsights } from '@vercel/speed-insights/react'
-
-function ChatBotWrapper() {
-	const location = useLocation()
-	const showChatBot = location.pathname !== '/logbook'
-	return showChatBot ? <AIChatBot /> : null
-}
 
 function App() {
 	const [started, setStarted] = useState(false)
