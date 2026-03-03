@@ -29,7 +29,7 @@ const About = () => {
 				</div>
 
 				{/* Text Content */}
-				<div className='text-left text-neutral-300 max-w-2xl ml-8 md:ml-16'>
+				<div className='text-left text-neutral-300 max-w-2xl md:ml-16'>
 					<h1 className='text-4xl sm:text-7xl font-bold bg-gradient-to-b from-neutral-200 to-neutral-500 bg-clip-text text-transparent py-8'>
 						About Me.
 					</h1>
