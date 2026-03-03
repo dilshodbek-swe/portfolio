@@ -23,7 +23,7 @@ const About = () => {
 					<BlurImage
 						src='/profile_pic.png'
 						blurhash='LAB._mEN5SkC-TNdofWX0hay}=WC'
-						alt='Profile'
+						alt='Dilshodbek Gulomov'
 						className='w-full h-full'
 					/>
 				</div>
