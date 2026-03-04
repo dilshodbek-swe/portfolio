@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { cn } from "../lib/utils";
 import { HoverBorderGradient } from "./ui/hover-border-gradient";
 import emailjs from "emailjs-com";
@@ -7,13 +7,6 @@ const Contact = () => {
   const formRef = useRef(null); 
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState(null);
-
-  useEffect(() => {
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, []);
 
   const sendEmail = (e) => {
     e.preventDefault();
