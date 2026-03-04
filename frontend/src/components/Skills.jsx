@@ -55,7 +55,6 @@ const Skills = () => {
 		[42, 197, 166], // FastAPI - Teal Green
 		[0, 173, 216], // Go - Brand Blue
 	]
-  console.log("Colors length:", colors.length)
 
 	const icons = [
     <FaHtml5 key='html' className='text-white text-xl' />,
@@ -82,7 +81,6 @@ const Skills = () => {
 		<SiMongodb    key='Mongodb' className='text-white text-xl' size={35} />,
 		<FaFigma key='Figma' className='text-white text-xl' />,
 	]
-  console.log("Icons length:", icons.length)
 
 	const audioSources = [
 		'/e6-piano.mp3',
@@ -109,7 +107,6 @@ const Skills = () => {
 		'/d6-piano.mp3',
 		'/a6-piano.mp3',
 	]
-  console.log("Audio sources length:", audioSources.length)
 
 	const audioRefs = useRef([])
 
