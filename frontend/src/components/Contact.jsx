@@ -6,13 +6,13 @@ import emailjs from "emailjs-com";
 const Contact = () => {
   const formRef = useRef(null); 
   const [sending, setSending] = useState(false);
-  const [status, setStatus] = useState(null);
+  const [status, setStatus] = useState(null); // { ok: boolean, text: string }
 
   const sendEmail = (e) => {
     e.preventDefault();
-    setSending(true);
-
     if (!formRef.current) return;
+    setSending(true);
+    setStatus(null);
 
     emailjs
       .sendForm(
@@ -22,12 +22,12 @@ const Contact = () => {
         "Nrt6aQrzDZimIGqI8"     
       )
       .then(() => {
-        setStatus(" Message sent successfully!");
-        formRef.current.reset();
+        setStatus({ ok: true, text: "Message sent successfully!" });
+        formRef.current?.reset();
       })
       .catch((err) => {
         console.error("EmailJS error:", err);
-        setStatus(" Failed to send message. Please try again later.");
+        setStatus({ ok: false, text: "Failed to send message. Please try again later." });
       })
       .finally(() => setSending(false));
   };
@@ -90,8 +90,8 @@ const Contact = () => {
           </div>
 
           {status && (
-            <p className={`mt-4 text-sm ${status? "text-green-400" : "text-red-400"}`}>
-              {status}
+            <p role="status" className={`mt-4 text-sm ${status.ok ? "text-green-400" : "text-red-400"}`}>
+              {status.text}
             </p>
           )}
         </form>
