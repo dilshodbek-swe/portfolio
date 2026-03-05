@@ -110,10 +110,11 @@ const Skills = () => {
 
 	const audioRefs = useRef([])
 
-	const handleMouseEnter = index => {
+	const playNote = index => {
 		const audio = new Audio(audioSources[index])
 		audioRefs.current[index] = audio
-		audio.play()
+		// Browsers reject play() until the user has interacted with the page
+		audio.play().catch(() => {})
 	}
 
 	return (
@@ -155,8 +156,8 @@ const Skills = () => {
 						key={index}
 						className='h-18 w-18 rounded-full flex items-center justify-center bg-black'
 						color={`rgb(${colors[index][0]}, ${colors[index][1]}, ${colors[index][2]})`}
-						onMouseEnter={() => handleMouseEnter(index)}
-						onClick={() => handleMouseEnter(index)}
+						onPointerEnter={e => e.pointerType === 'mouse' && playNote(index)}
+						onPointerDown={e => e.pointerType !== 'mouse' && playNote(index)}
 					>
 						<div className='relative z-20'>{icon}</div>
 					</CardSpotlight>
