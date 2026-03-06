@@ -9,6 +9,7 @@ const LogBook = () => {
   const [blogs, setBlogs] = useState([]);
   const [filteredBlogs, setFilteredBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [sortOrder, setSortOrder] = useState("new-old"); 
   const [selectedBlog, setSelectedBlog] = useState(null);
@@ -19,12 +20,10 @@ const LogBook = () => {
         const res = await axios.get(
           "https://portfolio-m60v.onrender.com/blogs"
         );
-        const blogsData = res.data;
-        setBlogs(blogsData);
-        setFilteredBlogs(blogsData);
-        console.log("Fetched blogs:", blogsData);
+        setBlogs(Array.isArray(res.data) ? res.data : []);
       } catch (err) {
         console.error("Error fetching blogs:", err);
+        setError(true);
       } finally {
         setLoading(false);
       }
@@ -417,7 +416,9 @@ const LogBook = () => {
             ))
           ) : (
             <p className="text-center text-neutral-400 py-12">
-              {searchQuery ? "No blogs found matching your search." : "No blogs yet."}
+              {error
+                ? "Couldn't load blogs right now. Please try again in a minute."
+                : searchQuery ? "No blogs found matching your search." : "No blogs yet."}
             </p>
           )}
         </div>
