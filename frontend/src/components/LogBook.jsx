@@ -292,27 +292,23 @@ const LogBook = () => {
     setFilteredBlogs(filtered);
   }, [blogs, searchQuery, sortOrder]);
 
-  const openBlogModal = (blog) => {
-    setSelectedBlog(blog);
-    document.body.style.overflow = "hidden";
-  };
+  const openBlogModal = (blog) => setSelectedBlog(blog);
+  const closeBlogModal = () => setSelectedBlog(null);
 
-  const closeBlogModal = () => {
-    setSelectedBlog(null);
-    document.body.style.overflow = "";
-  };
-
-
+  // Lock page scroll while the modal is open, and always restore it
+  // (including when navigating away with the modal still open).
   useEffect(() => {
     if (!selectedBlog) return;
 
+    document.body.style.overflow = "hidden";
     const handleEscape = (e) => {
-      if (e.key === "Escape") {
-        closeBlogModal();
-      }
+      if (e.key === "Escape") closeBlogModal();
     };
     window.addEventListener("keydown", handleEscape);
-    return () => window.removeEventListener("keydown", handleEscape);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleEscape);
+    };
   }, [selectedBlog]);
 
   return (
