@@ -265,54 +265,29 @@ const LogBook = () => {
 
 
   useEffect(() => {
-    let filtered = [...blogs];
+    const query = searchQuery.trim().toLowerCase();
+    const filtered = blogs.filter(
+      (blog) =>
+        !query ||
+        String(blog.title ?? "").toLowerCase().includes(query) ||
+        String(blog.content ?? "").toLowerCase().includes(query)
+    );
 
-
-    if (searchQuery.trim() !== "") {
-      filtered = filtered.filter(
-        (blog) =>
-          blog.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          blog.content.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-    }
-
-
-    filtered.sort((a, b) => {
-
-      let aDate = null;
-      let bDate = null;
-
-      if (a.createdAt) {
-        aDate = typeof a.createdAt === 'string'
-          ? new Date(a.createdAt)
-          : new Date(a.createdAt);
-      } else if (a.date) {
-        aDate = typeof a.date === 'string'
-          ? new Date(a.date)
-          : new Date(a.date);
-      } else {
-        aDate = new Date(0);
+    // Sort by date *and* time (the API returns them as separate fields)
+    const timestamp = (blog) => {
+      const raw = blog.createdAt ?? blog.date;
+      if (!raw) return 0;
+      let iso = String(raw);
+      if (!blog.createdAt && blog.time) {
+        iso = `${iso.split("T")[0].split(" ")[0]}T${String(blog.time).trim()}`;
       }
+      const t = new Date(iso).getTime();
+      return Number.isNaN(t) ? 0 : t;
+    };
 
-      if (b.createdAt) {
-        bDate = typeof b.createdAt === 'string'
-          ? new Date(b.createdAt)
-          : new Date(b.createdAt);
-      } else if (b.date) {
-        bDate = typeof b.date === 'string'
-          ? new Date(b.date)
-          : new Date(b.date);
-      } else {
-        bDate = new Date(0);
-      }
-
-
-      if (sortOrder === "new-old") {
-        return bDate.getTime() - aDate.getTime();
-      } else {
-        return aDate.getTime() - bDate.getTime();
-      }
-    });
+    filtered.sort((a, b) =>
+      sortOrder === "new-old" ? timestamp(b) - timestamp(a) : timestamp(a) - timestamp(b)
+    );
 
     setFilteredBlogs(filtered);
   }, [blogs, searchQuery, sortOrder]);
