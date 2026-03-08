@@ -1,6 +1,6 @@
 import React from 'react'
-import { cn } from '../lib/utils'
-import BlurImage from './utils/BlurImage'
+import { cn } from '@/lib/utils'
+import BlurImage from '@/components/common/BlurImage'
 
 const About = () => {
 	return (

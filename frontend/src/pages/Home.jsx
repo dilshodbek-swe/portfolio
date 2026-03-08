@@ -2,10 +2,10 @@ import React from 'react'
 import { Typewriter } from 'react-simple-typewriter'
 import { FaGithub, FaInstagram, FaLinkedin, FaTelegram } from 'react-icons/fa'
 import { SiLeetcode } from 'react-icons/si'
-import { cn } from '../lib/utils'
-import { DrawLineText } from './ui/draw_line_text'
+import { cn } from '@/lib/utils'
+import { DrawLineText } from '@/components/ui/draw-line-text'
 
-const Hero = () => {
+const Home = () => {
 	return (
 		<>
 			<div className='relative flex min-h-[50rem] md:min-h-screen w-full items-center justify-center bg-black overflow-hidden px-4 py-16'>
@@ -124,4 +124,4 @@ const Hero = () => {
 	)
 }
 
-export default Hero
+export default Home

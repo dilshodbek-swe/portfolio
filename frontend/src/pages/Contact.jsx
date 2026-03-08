@@ -1,7 +1,8 @@
 import React, { useRef, useState } from "react";
-import { cn } from "../lib/utils";
-import { HoverBorderGradient } from "./ui/hover-border-gradient";
+import { cn } from "@/lib/utils";
+import { HoverBorderGradient } from "@/components/ui/hover-border-gradient";
 import emailjs from "emailjs-com";
+import { EMAILJS } from "@/config/env";
 
 const Contact = () => {
   const formRef = useRef(null); 
@@ -16,10 +17,10 @@ const Contact = () => {
 
     emailjs
       .sendForm(
-        "service_xv34bto",       
-        "template_9b03aig",       
+        EMAILJS.serviceId,
+        EMAILJS.templateId,
         formRef.current,
-        "Nrt6aQrzDZimIGqI8"     
+        EMAILJS.publicKey
       )
       .then(() => {
         setStatus({ ok: true, text: "Message sent successfully!" });

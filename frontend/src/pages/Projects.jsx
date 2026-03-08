@@ -3,48 +3,10 @@ import ScrollTrigger from "gsap/ScrollTrigger"
 import Lenis from 'lenis'
 import { useEffect, useRef } from "react"
 import { FaGithub } from 'react-icons/fa'
-import { cn } from "../lib/utils"
-import { CardBody, CardContainer, CardItem } from "./ui/3d-card"
-import ProjectImage from "./utils/ProjectImage"
-
-const projects = [
-  {
-    title: "Apple Website Clone",
-    description:
-      "A modern, animated clone of the official Apple website made with smooth scroll and transitions.",
-    link: "",
-    code: "",
-    image: "/Apple_website.png",
-    blurhash:"L02$Hd9Z00~pneofp0WB00?a~V01"
-  },
-  {
-    title: "CYBERFICTION",
-    description: "Features smooth scrolling and logo animation using HTML, CSS, JS, Lenis, and GSAP. ",
-    link: "",
-    code: "",
-    image: "/cyberfiction.png",
-     blurhash:"LbOzMcWB_NxuR*t7RjRjogWBM{fk"
-  },
-  {
-    title: "Capstone Project (HTML/CSS)",
-    description:
-      "Final capstone web project showcasing HTML and CSS skills.",
-    link: "",
-    code: "",
-    image: "/Capstone.png",
-    blurhash:"LhLz?TRk~qoe-=azM{ay?cs.MxbH"
-  },
-  {
-    title: "Coming Soon",
-    description:
-      "Still in the oven. Can’t wait to serve it hot!",
-    link: "",
-    code: "",
-    image: "/black_page.jpg",
-    blurhash:"L00SvEayWAfQozfQayfQayfQf8fQ"
-  },
-];
-
+import { cn } from "@/lib/utils"
+import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card"
+import ProjectImage from "@/components/common/ProjectImage"
+import projects from "@/data/projects"
 
 const Projects = () => {
 

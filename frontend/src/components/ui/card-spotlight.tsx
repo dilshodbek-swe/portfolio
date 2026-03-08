@@ -4,7 +4,7 @@
 import { useMotionValue, motion, useMotionTemplate } from "motion/react";
 import React, { useState } from "react";
 import { CanvasRevealEffect } from "./canvas-reveal-effect"; 
-import { cn } from "../../lib/utils";
+import { cn } from "@/lib/utils";
 
 const CardSpotlight = ({
   children,

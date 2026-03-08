@@ -1,5 +1,5 @@
 import React from "react";
-import { SpiralAnimation } from "./ui/spiralanimation";
+import { SpiralAnimation } from "@/components/ui/spiral-animation";
 
 const EnterScreen = ({ onEnter }) => {
   const handleEnter = () => {
