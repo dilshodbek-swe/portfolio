@@ -25,3 +25,6 @@ dist-ssr
 
 .env
 
+
+# Personal CV (contains contact details) – keep out of the public repo
+src/data/CV.pdf
