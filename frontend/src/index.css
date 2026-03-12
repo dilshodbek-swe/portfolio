@@ -228,3 +228,9 @@ html {
   -ms-overflow-style: none; /* For IE and Edge */
 }
 
+
+/* HOME – tech stack ticker */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
