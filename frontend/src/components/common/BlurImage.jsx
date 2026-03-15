@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Blurhash } from "react-blurhash";
 
-const BlurImage = ({ src, blurhash, alt, className }) => {
+const BlurImage = ({ src, blurhash, alt, className, imgClassName = "rounded-full" }) => {
   const [loaded, setLoaded] = useState(false);
 
   return (
@@ -23,7 +23,7 @@ const BlurImage = ({ src, blurhash, alt, className }) => {
         loading="lazy"
         decoding="async"
         onLoad={() => setLoaded(true)}
-        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 rounded-full ${
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${imgClassName} ${
           loaded ? "opacity-100" : "opacity-0"
         }`}
       />
