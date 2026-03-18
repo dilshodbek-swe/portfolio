@@ -7,8 +7,10 @@ import { MapPin, ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import StatCounter from '@/components/experience/StatCounter'
 import TimelineEntry, { RAIL_X } from '@/components/experience/TimelineEntry'
-import { LANES } from '@/components/experience/lanes'
-import { summary, stats, timeline, languages } from '@/data/experience'
+import SectionHeading from '@/components/experience/SectionHeading'
+import EducationSection from '@/components/experience/EducationSection'
+import CommunitySection from '@/components/experience/CommunitySection'
+import { summary, stats, work, languages } from '@/data/experience'
 
 const fadeUp = {
 	hidden: { opacity: 0, y: 24 },
@@ -20,6 +22,12 @@ const fadeUp = {
 }
 
 /* ----------------------------------------------------------- sections -- */
+
+const SECTIONS = [
+	{ id: 'work', index: '01', label: 'Professional experience', accent: '#34d399' },
+	{ id: 'education', index: '02', label: 'Education', accent: '#38bdf8' },
+	{ id: 'community', index: '03', label: 'Community & leadership', accent: '#FBBC04' },
+]
 
 const Header = () => (
 	<header className='relative z-10 mx-auto max-w-5xl'>
@@ -92,16 +100,19 @@ const Header = () => (
 			))}
 		</div>
 
-		{/* lane legend */}
-		<div className='mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-neutral-500'>
-			<span className='text-neutral-600'>branches:</span>
-			{Object.values(LANES).map((lane) => (
-				<span key={lane.label} className='inline-flex items-center gap-2'>
-					<span className={cn('size-2.5 rounded-full border-2', lane.dot)} />
-					{lane.label}
-				</span>
+		{/* jump links to the three sections */}
+		<nav className='mt-10 flex flex-wrap gap-2 font-mono text-xs'>
+			{SECTIONS.map((sec) => (
+				<a
+					key={sec.id}
+					href={`#${sec.id}`}
+					className='group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-3.5 py-1.5 text-neutral-400 no-underline transition-colors hover:border-white/25 hover:text-white'
+				>
+					<span className='size-2 rounded-full' style={{ background: sec.accent }} />
+					<span className='text-neutral-600'>{sec.index}</span> {sec.label}
+				</a>
 			))}
-		</div>
+		</nav>
 	</header>
 )
 
@@ -111,7 +122,7 @@ const Timeline = () => {
 	const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 })
 
 	return (
-		<ol ref={ref} className='relative z-10 mx-auto mt-16 max-w-5xl'>
+		<ol ref={ref} className='relative z-10 mx-auto mt-12 max-w-5xl'>
 			{/* main rail + scroll progress */}
 			<div
 				className='absolute top-0 w-0.5 rounded-full bg-neutral-800'
@@ -124,7 +135,7 @@ const Timeline = () => {
 				/>
 			</div>
 
-			{timeline.map((entry) => (
+			{work.map((entry) => (
 				<TimelineEntry key={entry.id} entry={entry} />
 			))}
 
@@ -220,7 +231,40 @@ const Experience = () => (
 			<div className='pointer-events-none absolute inset-0 bg-black [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]' />
 
 			<Header />
-			<Timeline />
+
+			<section id='work' className='mt-28 scroll-mt-24'>
+				<SectionHeading
+					index='01'
+					kicker='work'
+					accent='#34d399'
+					title='Professional experience'
+					description='Where I ship production code for real clients and teams.'
+				/>
+				<Timeline />
+			</section>
+
+			<section id='education' className='mt-20 scroll-mt-24'>
+				<SectionHeading
+					index='02'
+					kicker='study'
+					accent='#38bdf8'
+					title='Education'
+					description='The academic foundation behind the code.'
+				/>
+				<EducationSection />
+			</section>
+
+			<section id='community' className='mt-28 scroll-mt-24'>
+				<SectionHeading
+					index='03'
+					kicker='leadership'
+					accent='#FBBC04'
+					title='Community & leadership'
+					description='Building a developer community, not just software.'
+				/>
+				<CommunitySection />
+			</section>
+
 			<NextRole />
 		</main>
 	</MotionConfig>

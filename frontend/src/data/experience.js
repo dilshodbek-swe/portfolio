@@ -1,5 +1,5 @@
-// Career timeline for the /experience page (source: CV).
-// `lane` picks the git-graph lane / accent colour: work | edu | community.
+// Content for the /experience page (source: CV).
+// Work, education and community are kept separate so each gets its own section.
 // Numbers inside bullets are highlighted automatically.
 
 export const summary = {
@@ -18,7 +18,8 @@ export const stats = [
   { value: 1100, label: 'hackathon & workshop participants' },
 ]
 
-export const timeline = [
+// Professional experience, shown as a git-graph timeline.
+export const work = [
   {
     id: 'freelance',
     lane: 'work',
@@ -53,31 +54,6 @@ export const timeline = [
     ],
   },
   {
-    id: 'elte',
-    lane: 'edu',
-    title: 'MSc in Computer Science',
-    org: 'Eötvös Loránd University (ELTE)',
-    period: 'Sep 2025 – Jul 2028',
-    location: 'Budapest, Hungary',
-    bullets: ['Stipendium Hungaricum Scholarship — full Hungarian government scholarship.'],
-  },
-  {
-    id: 'elearning',
-    lane: 'work',
-    kind: 'project',
-    title: 'Online Learning Platform',
-    org: 'Full-stack project',
-    period: 'Jun 2025 – Aug 2025',
-    stack: ['Next.js', 'TypeScript', 'Redux Toolkit', 'NestJS', 'MongoDB', 'Stripe', 'Jest'],
-    bullets: [
-      'Built a full-stack e-learning platform end to end, with separate role-based interfaces for students, instructors and admins.',
-      'Developed an instructor course builder with drag-and-drop curriculum editing, a rich-text lesson editor and revenue dashboards with Chart.js.',
-      'Integrated Stripe for checkout, saved cards, subscriptions with free trials and coupons, and Stripe Connect for instructor payouts.',
-      'Implemented JWT authentication with refresh tokens, role-based guards and email OTP verification in a NestJS and MongoDB REST API.',
-      'Managed complex client state with Redux Toolkit, localized the interface into 4 languages with i18next, and covered key services with Jest unit tests.',
-    ],
-  },
-  {
     id: 'unicorp',
     lane: 'work',
     title: 'Frontend Developer',
@@ -91,33 +67,56 @@ export const timeline = [
       'Set up a Jest testing strategy reaching 80% coverage on critical modules, cutting post-release bugs by 30%.',
     ],
   },
+]
+
+export const education = [
   {
-    id: 'gdsc',
-    lane: 'community',
-    title: 'Team Lead',
-    org: 'Google Developer Student Club (GDSC)',
-    period: 'Aug 2023 – Jul 2024',
-    location: 'Tashkent, Uzbekistan',
-    bullets: [
-      'Selected by Google to lead a university tech community of 200+ students.',
-      'Organized 8 hackathons and workshops on Web, Cloud and AI with 1,100 total participants.',
-      'Managed a core team of 6 students and brought in Google experts and industry speakers as mentors.',
-    ],
+    id: 'elte',
+    degree: 'MSc in Computer Science',
+    school: 'Eötvös Loránd University (ELTE)',
+    period: 'Sep 2025 – Jul 2028',
+    start: '2025-09-01',
+    end: '2028-07-31',
+    location: 'Budapest, Hungary',
+    status: 'in progress',
+    badges: ['Stipendium Hungaricum Scholarship'],
+    note: 'Full Hungarian government scholarship.',
   },
   {
     id: 'ajou',
-    lane: 'edu',
-    title: 'BSc in Electrical and Computer Engineering',
-    org: 'Ajou University in Tashkent',
+    degree: 'BSc in Electrical and Computer Engineering',
+    school: 'Ajou University in Tashkent',
     period: 'Sep 2021 – May 2025',
+    start: '2021-09-01',
+    end: '2025-05-31',
     location: 'Tashkent, Uzbekistan',
-    bullets: [
-      'GPA 4.21/4.5, ranked in the top 5 of the faculty.',
-      'Awarded the Rector’s Gold Medal for academic excellence.',
-      'Relevant coursework: DSA, Operating Systems, Networks, Cybersecurity.',
-    ],
+    status: 'graduated',
+    gpa: { value: '4.21', of: '4.5', label: 'top 5 of the faculty' },
+    badges: ['Rector’s Gold Medal'],
+    coursework: ['DSA', 'Operating Systems', 'Networks', 'Cybersecurity'],
   },
 ]
+
+export const community = {
+  id: 'gdsc',
+  role: 'Team Lead',
+  org: 'Google Developer Student Club',
+  short: 'GDSC',
+  period: 'Aug 2023 – Jul 2024',
+  location: 'Tashkent, Uzbekistan',
+  stats: [
+    { value: 200, suffix: '+', label: 'students in the community' },
+    { value: 8, label: 'hackathons & workshops' },
+    { value: 1100, label: 'participants in total' },
+    { value: 6, label: 'core team members' },
+  ],
+  topics: ['Web', 'Cloud', 'AI'],
+  bullets: [
+    'Selected by Google to lead a university tech community of 200+ students.',
+    'Organized 8 hackathons and workshops on Web, Cloud and AI with 1,100 total participants.',
+    'Managed a core team of 6 students and brought in Google experts and industry speakers as mentors.',
+  ],
+}
 
 export const languages = [
   { name: 'English', level: 'fluent' },
