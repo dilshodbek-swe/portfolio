@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 // eslint-disable-next-line no-unused-vars
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
-import { PenLine } from 'lucide-react'
+import { ArrowUpRight, PenLine } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { socials } from '@/data/socials'
+import { BLOG_OPEN } from '@/config/features'
 
 const links = [
 	{ path: '/about', label: 'About' },
@@ -130,26 +131,39 @@ const SoonBadge = () => (
 	</span>
 )
 
-const BlogButton = ({ className, onClick }) => (
-	<button
-		type='button'
-		onClick={onClick}
-		aria-disabled='true'
-		className={cn(
-			'group relative inline-block cursor-pointer rounded-full bg-slate-800 p-px text-xs font-semibold leading-6 text-white shadow-2xl shadow-zinc-900',
-			className,
-		)}
-	>
-		<span className='absolute inset-0 overflow-hidden rounded-full'>
-			<span className='absolute inset-0 rounded-full bg-[image:radial-gradient(75%_100%_at_50%_0%,rgba(56,189,248,0.6)_0%,rgba(56,189,248,0)_75%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100' />
-		</span>
-		<span className='relative z-10 flex items-center gap-2 rounded-full bg-zinc-950 px-4 py-0.5 text-neutral-300 ring-1 ring-white/10'>
-			Personal blog
-			<SoonBadge />
-		</span>
-		<span className='absolute bottom-0 left-[1.125rem] h-px w-[calc(100%-2.25rem)] bg-gradient-to-r from-emerald-400/0 via-emerald-400/90 to-emerald-400/0 transition-opacity duration-500 group-hover:opacity-40' />
-	</button>
-)
+/** "Personal blog" pill. Links to /blog once it is open, otherwise shows the toast. */
+const BlogButton = ({ className, onClick }) => {
+	const shell = cn(
+		'group relative inline-block cursor-pointer rounded-full bg-slate-800 p-px text-xs font-semibold leading-6 text-white no-underline shadow-2xl shadow-zinc-900',
+		className,
+	)
+	const inner = (
+		<>
+			<span className='absolute inset-0 overflow-hidden rounded-full'>
+				<span className='absolute inset-0 rounded-full bg-[image:radial-gradient(75%_100%_at_50%_0%,rgba(56,189,248,0.6)_0%,rgba(56,189,248,0)_75%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100' />
+			</span>
+			<span className='relative z-10 flex items-center gap-2 rounded-full bg-zinc-950 px-4 py-0.5 text-neutral-300 ring-1 ring-white/10'>
+				Personal blog
+				{BLOG_OPEN ? (
+					<ArrowUpRight className='size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5' />
+				) : (
+					<SoonBadge />
+				)}
+			</span>
+			<span className='absolute bottom-0 left-[1.125rem] h-px w-[calc(100%-2.25rem)] bg-gradient-to-r from-emerald-400/0 via-emerald-400/90 to-emerald-400/0 transition-opacity duration-500 group-hover:opacity-40' />
+		</>
+	)
+
+	return BLOG_OPEN ? (
+		<Link to='/blog' className={shell}>
+			{inner}
+		</Link>
+	) : (
+		<button type='button' onClick={onClick} aria-disabled='true' className={shell}>
+			{inner}
+		</button>
+	)
+}
 
 const SoonToast = ({ onClose }) => (
 	<motion.div
@@ -224,7 +238,7 @@ const MobileMenu = ({ pathname, time, onSoon }) => (
 		<div className='pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-sky-500/10 blur-3xl' />
 
 		<nav className='relative flex flex-col'>
-			{[...links, { path: '/logbook', label: 'Blog', soon: true }].map((link, i) => {
+			{[...links, { path: '/blog', label: 'Blog', soon: !BLOG_OPEN }].map((link, i) => {
 				const active = pathname === link.path
 				const Item = link.soon ? 'button' : Link
 				return (
@@ -306,7 +320,7 @@ const Navbar = () => {
 	const [open, setOpen] = useState(false)
 	const [soonId, showSoon, hideSoon] = useSoonToast()
 
-	// arrived via the closed /logbook route: show the toast, then clear the flag
+	// arrived via the closed /blog route: show the toast, then clear the flag
 	useEffect(() => {
 		if (!state?.blogSoon) return
 		showSoon()

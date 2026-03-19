@@ -6,7 +6,9 @@ import Projects from '@/pages/Projects'
 import Experience from '@/pages/Experience'
 import Skills from '@/pages/Skills'
 import Contact from '@/pages/Contact'
+import Blog from '@/pages/Blog'
 import NotFound from '@/pages/NotFound'
+import { BLOG_OPEN } from '@/config/features'
 
 const AppRoutes = () => (
 	<Routes>
@@ -16,9 +18,14 @@ const AppRoutes = () => (
 		<Route path='/experience' element={<Experience />} />
 		<Route path='/contact' element={<Contact />} />
 		<Route path='/skills' element={<Skills />} />
-		{/* Blog is closed for now: send visitors home with a "coming soon" toast.
-		    To reopen, import Logbook from '@/pages/Logbook' and render it here. */}
-		<Route path='/logbook' element={<Navigate to='/' replace state={{ blogSoon: true }} />} />
+		{/* While the blog is closed (BLOG_OPEN in config/features.js) visitors are
+		    sent home with a "coming soon" toast. */}
+		<Route
+			path='/blog'
+			element={BLOG_OPEN ? <Blog /> : <Navigate to='/' replace state={{ blogSoon: true }} />}
+		/>
+		{/* old URL */}
+		<Route path='/logbook' element={<Navigate to='/blog' replace />} />
 		<Route path='*' element={<NotFound />} />
 	</Routes>
 )

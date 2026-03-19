@@ -73,36 +73,22 @@ if (/[zZ]|[+-]\d{2}:?\d{2}/.test(isoStr)) return isoStr;
     return null;
   }
 
-  const options = {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
-    timeZone: 'Asia/Kolkata'
-  };
-
+  const zone = { timeZone: 'Asia/Kolkata' };
   try {
-    const formatted = date.toLocaleString('en-US', options);
-    if (formatted.includes(', ')) {
-      const parts = formatted.split(', ');
-      if (parts.length >= 2) {
-        const datePart = parts[0];
-        const timePart = parts.slice(1).join(', ');
-        return `${datePart} at ${timePart} IST`;
-      }
-    }
-
-    const timeMatch = formatted.match(/(\d{1,2}:\d{2}\s*(?:AM|PM))/i);
-    if (timeMatch) {
-      const dateOnly = formatted.replace(/\d{1,2}:\d{2}\s*(?:AM|PM)/i, '').trim().replace(/,\s*$/, '');
-      return `${dateOnly} at ${timeMatch[1]} IST`;
-    }
-
-    return `${formatted} IST`;
+    const datePart = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', ...zone });
+    const timePart = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true, ...zone });
+    return `${datePart} at ${timePart} IST`;
   } catch (error) {
     console.error('Error formatting date:', error, blog);
     return null;
   }
 };
+
+/** Estimated reading time in minutes (≈200 words per minute, at least 1). */
+export const getReadingTime = (content = "") => {
+  const words = String(content).trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+};
+
+/** Date part only, e.g. "Nov 21, 2025". */
+export const formatDate = (blog) => formatDateAndTime(blog)?.split(" at ")[0] ?? null;

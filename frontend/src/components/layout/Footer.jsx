@@ -5,6 +5,7 @@ import { motion, MotionConfig } from 'framer-motion'
 import { ArrowUp, ArrowUpRight, MapPin } from 'lucide-react'
 import { socials } from '@/data/socials'
 import { summary } from '@/data/experience'
+import { BLOG_OPEN } from '@/config/features'
 
 const pages = [
 	{ path: '/', label: 'Home' },
@@ -13,6 +14,7 @@ const pages = [
 	{ path: '/experience', label: 'Experience' },
 	{ path: '/projects', label: 'Projects' },
 	{ path: '/contact', label: 'Contact' },
+	...(BLOG_OPEN ? [{ path: '/blog', label: 'Blog' }] : []),
 ]
 
 const reveal = {
@@ -172,12 +174,14 @@ const Footer = () => {
 										</Link>
 									</li>
 								))}
-								<li className='inline-flex items-center gap-2 text-sm text-neutral-600'>
-									Blog
-									<span className='rounded-full bg-sky-400/10 px-1.5 font-mono text-[9px] uppercase leading-4 tracking-wider text-sky-300 ring-1 ring-sky-400/30'>
-										soon
-									</span>
-								</li>
+								{!BLOG_OPEN && (
+									<li className='inline-flex items-center gap-2 text-sm text-neutral-600'>
+										Blog
+										<span className='rounded-full bg-sky-400/10 px-1.5 font-mono text-[9px] uppercase leading-4 tracking-wider text-sky-300 ring-1 ring-sky-400/30'>
+											soon
+										</span>
+									</li>
+								)}
 							</ul>
 						</motion.div>
 

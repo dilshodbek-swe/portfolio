@@ -26,7 +26,7 @@ function App() {
 		setInitialCheckDone(true)
 	}, [])
 
-	// Wake the backend early so the logbook loads faster later
+	// Wake the backend early so the blog loads faster later
 	useEffect(() => {
 		warmUpServer().catch((err) => console.error('Backend warm-up failed:', err))
 	}, [])

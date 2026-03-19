@@ -6,7 +6,7 @@ const api = axios.create({
   timeout: 30_000, // the free Render instance can take a while to wake up
 })
 
-/** Fetch all blog posts for the logbook. Always resolves to an array. */
+/** Fetch all blog posts for the blog. Always resolves to an array. */
 export async function getBlogs() {
   const { data } = await api.get('/blogs')
   return Array.isArray(data) ? data : []
